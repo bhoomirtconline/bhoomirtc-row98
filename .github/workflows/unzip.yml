@@ -1,7 +1,7 @@
 name: Unzip site
 'on':
   push:
-    paths: ['row98-site.zip']
+    paths: ['row98-fixed.zip']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,14 +13,14 @@ jobs:
       - name: Extract site
         run: |
           mkdir -p /tmp/extract
-          unzip -o row98-site.zip -d /tmp/extract
+          unzip -o row98-fixed.zip -d /tmp/extract
           if [ ! -f /tmp/extract/index.html ]; then
             inner=$(find /tmp/extract -maxdepth 3 -name index.html | head -1)
             if [ -n "$inner" ]; then cp -a "$(dirname "$inner")/." .; else cp -a /tmp/extract/. .; fi
           else
             cp -a /tmp/extract/. .
           fi
-          rm -f row98-site.zip
+          rm -f row98-fixed.zip
           ls -la
       - name: Commit site files
         run: |
